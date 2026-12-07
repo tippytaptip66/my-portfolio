@@ -164,8 +164,8 @@
   document.getElementById("img-testimonial").src = data.profile.testimonialImage;
   document.getElementById("projects-stat-number").textContent = data.profile.projectsStat;
   document.getElementById("projects-stat-label").textContent = data.profile.projectsSubtitle;
-  document.getElementById("testimonial-stat-number").textContent = data.profile.projectsStat;
-  document.getElementById("testimonial-stat-label").textContent = data.profile.projectsSubtitle;
+  document.getElementById("testimonial-stat-number").textContent = data.profile.testimonialStat || "Coming Soon";
+  document.getElementById("testimonial-stat-label").textContent = data.profile.testimonialSubtitle || "Client Testimonials";
   document.getElementById("experience-years").textContent = data.profile.experienceYears;
   document.getElementById("skills-count").textContent = data.skills.length;
 
@@ -490,7 +490,7 @@
   });
 
   // ---------------------------------------------------------------------------
-  // Testimonial Carousel
+  // Testimonial Carousel (or "Coming Soon" state when empty)
   // ---------------------------------------------------------------------------
   let testimonialIdx = 0;
   const tQuoteEl = document.getElementById("testimonial-quote");
@@ -498,9 +498,14 @@
   const tAuthorEl = document.getElementById("testimonial-author");
   const tRoleEl = document.getElementById("testimonial-role");
   const tDotsEl = document.getElementById("testimonial-dots");
+  const tPrevBtn = document.getElementById("testimonial-prev");
+  const tNextBtn = document.getElementById("testimonial-next");
+  const tStarsRow = document.querySelector("#overlay-testimonial .stars-row");
+  const tAuthorWrap = document.querySelector("#overlay-testimonial .testimonial-author-wrap");
 
   function renderTestimonialDots() {
     tDotsEl.innerHTML = "";
+    if (!data.testimonials || data.testimonials.length <= 1) return;
     data.testimonials.forEach((t, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -516,8 +521,29 @@
   }
 
   function renderTestimonial() {
+    if (!data.testimonials || data.testimonials.length === 0) {
+      tQuoteEl.textContent = "Coming Soon";
+      tQuoteEl.style.fontSize = "clamp(1.75rem, 3vw, 2.5rem)";
+      tQuoteEl.style.fontWeight = "700";
+      if (tStarsRow) tStarsRow.hidden = true;
+      if (tAuthorWrap) tAuthorWrap.hidden = true;
+      tPrevBtn.hidden = true;
+      tNextBtn.hidden = true;
+      tDotsEl.hidden = true;
+      return;
+    }
+
+    if (tStarsRow) tStarsRow.hidden = false;
+    if (tAuthorWrap) tAuthorWrap.hidden = false;
+    const showNav = data.testimonials.length > 1;
+    tPrevBtn.hidden = !showNav;
+    tNextBtn.hidden = !showNav;
+    tDotsEl.hidden = !showNav;
+
     const t = data.testimonials[testimonialIdx];
     tQuoteEl.textContent = t.quote;
+    tQuoteEl.style.fontSize = "";
+    tQuoteEl.style.fontWeight = "";
     tAvatarEl.src = t.avatar;
     tAvatarEl.alt = t.author;
     tAuthorEl.textContent = t.author;
@@ -530,12 +556,14 @@
   renderTestimonialDots();
   renderTestimonial();
 
-  document.getElementById("testimonial-prev").addEventListener("click", () => {
+  tPrevBtn.addEventListener("click", () => {
+    if (!data.testimonials || data.testimonials.length <= 1) return;
     testimonialIdx = (testimonialIdx - 1 + data.testimonials.length) % data.testimonials.length;
     renderTestimonial();
   });
 
-  document.getElementById("testimonial-next").addEventListener("click", () => {
+  tNextBtn.addEventListener("click", () => {
+    if (!data.testimonials || data.testimonials.length <= 1) return;
     testimonialIdx = (testimonialIdx + 1) % data.testimonials.length;
     renderTestimonial();
   });
@@ -563,7 +591,7 @@
       } else if (activeOverlay === "profile") {
         storyIdx = (storyIdx + delta + data.stories.length) % data.stories.length;
         renderStory();
-      } else if (activeOverlay === "testimonial") {
+      } else if (activeOverlay === "testimonial" && data.testimonials && data.testimonials.length > 1) {
         testimonialIdx = (testimonialIdx + delta + data.testimonials.length) % data.testimonials.length;
         renderTestimonial();
       }

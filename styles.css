@@ -29,6 +29,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 button {
   font-family: inherit;
   color: inherit;
@@ -311,23 +315,21 @@ img {
 .card-name-value {
   font-family: var(--font-mont);
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.25;
   color: #ffffff;
   margin-top: 8px;
-  max-width: 100%;
-  overflow-wrap: break-word;
 }
 
 @media (min-width: 640px) {
   .card-name-value {
-    font-size: 1.1875rem;
+    font-size: 1.25rem;
   }
 }
 
 @media (min-width: 768px) {
   .card-name-value {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
 }
 
@@ -495,7 +497,6 @@ img {
   padding: 12px 16px;
   min-height: 88px;
   justify-content: flex-start;
-  overflow: hidden;
 }
 
 @media (min-width: 768px) {

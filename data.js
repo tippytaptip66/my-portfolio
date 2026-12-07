@@ -15,6 +15,8 @@ window.PORTFOLIO_DATA = {
     testimonialImage: "assets/images/testimonial.png",
     projectsStat: "13",
     projectsSubtitle: "Completed 13 Projects",
+    testimonialStat: "Coming Soon",
+    testimonialSubtitle: "Client Testimonials",
     initialFollowers: 36,
     experienceYears: "1y 2m",
     links: [
@@ -243,20 +245,7 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  testimonials: [
-    {
-      quote: "DCI Hackathon 2025 — 3rd Place (The Howl and the Brave). Recognized for building impactful, user-centered software under hackathon timelines.",
-      author: "DCI Hackathon 2025",
-      role: "3rd Place · The Howl and the Brave",
-      avatar: "assets/images/portrait.png"
-    },
-    {
-      quote: "DCI Hackathon 2026 — Finalist (Digital Wizards). Selected among top teams for innovative AI-driven automation and interactive mobile/AR engineering.",
-      author: "DCI Hackathon 2026",
-      role: "Finalist · Digital Wizards",
-      avatar: "assets/images/portrait.png"
-    }
-  ],
+  testimonials: [],
 
   contacts: [
     {
@@ -268,8 +257,8 @@ window.PORTFOLIO_DATA = {
     {
       label: "Phone",
       href: "tel:09455703860",
-      icon: "assets/images/telegram.svg",
-      bg: "#0088cc"
+      icon: "assets/images/phone.svg",
+      bg: "#006fee"
     },
     {
       label: "WhatsApp",
