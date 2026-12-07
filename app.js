@@ -320,6 +320,7 @@
   const projectClientRoleEl = document.getElementById("project-client-role");
   const projectDescEl = document.getElementById("project-description");
   const projectStackEl = document.getElementById("project-stack");
+  const projectLinksEl = document.getElementById("project-links");
   const projectThumbsEl = document.getElementById("project-thumbs");
   const lightboxEl = document.getElementById("project-lightbox");
   const lightboxImgEl = document.getElementById("lightbox-img");
@@ -365,6 +366,26 @@
       span.textContent = tech;
       projectStackEl.appendChild(span);
     });
+
+    projectLinksEl.innerHTML = "";
+    if (p.repoUrl) {
+      const a = document.createElement("a");
+      a.href = p.repoUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "project-link-btn is-secondary";
+      a.textContent = "View on GitHub";
+      projectLinksEl.appendChild(a);
+    }
+    if (p.liveUrl) {
+      const a = document.createElement("a");
+      a.href = p.liveUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "project-link-btn";
+      a.textContent = "Live Demo";
+      projectLinksEl.appendChild(a);
+    }
 
     const thumbButtons = projectThumbsEl.querySelectorAll(".project-thumb-btn");
     thumbButtons.forEach((btn, idx) => {

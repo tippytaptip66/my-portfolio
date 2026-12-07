@@ -961,6 +961,35 @@ img {
   color: #e4e4e7;
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.project-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--primary);
+  color: #ffffff;
+  transition: filter 150ms ease;
+}
+
+.project-link-btn:hover {
+  filter: brightness(1.12);
+}
+
+.project-link-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 .project-footer {
   flex-shrink: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);

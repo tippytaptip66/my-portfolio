@@ -13,8 +13,8 @@ window.PORTFOLIO_DATA = {
     avatarImage: "assets/images/portrait.png",
     heartsImage: "assets/images/hearts.png",
     testimonialImage: "assets/images/testimonial.png",
-    projectsStat: "2+",
-    projectsSubtitle: "Completed 2+ Projects",
+    projectsStat: "13",
+    projectsSubtitle: "Completed 13 Projects",
     initialFollowers: 36,
     experienceYears: "1y 2m",
     links: [
@@ -103,7 +103,8 @@ window.PORTFOLIO_DATA = {
       clientRole: "Mobile & AR Developer",
       clientAvatar: "assets/images/portrait.png",
       description: "Deployed an on-device YOLO model (ONNX, Unity Inference Engine) that detects motherboards, GPUs, CPUs, and RAM in real time using non-maximum suppression for clean bounding boxes. Built an AR assembly room with AR Foundation where users place a life-size virtual PC case, drag, snap, and cable 3D components with real-time compatibility checking, adaptive spaced-repetition quizzes, a 3D component dictionary, and a sequence matching algorithm.",
-      stack: ["Unity", "C#", "AR Foundation", "ARCore", "YOLOv8", "ONNX"]
+      stack: ["Unity", "C#", "AR Foundation", "ARCore", "YOLOv8", "ONNX"],
+      repoUrl: "https://github.com/tippytaptip66/PCBUILDAR"
     },
     {
       title: "Grocerapp: Grocery Sales Management System",
@@ -113,7 +114,132 @@ window.PORTFOLIO_DATA = {
       clientRole: "Final Project — Advanced OOP",
       clientAvatar: "assets/images/portrait.png",
       description: "Developed a grocery management application in Java (NetBeans) as the final project for Advanced Object-Oriented Programming, applying Encapsulation, Abstraction, and Polymorphism. Designed a relational database with tables for users, transactions, and transaction items, plus user login, cart and checkout, and sales summary reporting.",
-      stack: ["Java", "NetBeans", "SQL", "JDBC"]
+      stack: ["Java", "NetBeans", "SQL", "JDBC"],
+      repoUrl: "https://github.com/tippytaptip66/grocerapp"
+    },
+    {
+      title: "facebook-scam-guard",
+      subtitle: "A Chrome Extension for Facebook (Desktop)",
+      image: "assets/images/project-scamguard.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Browser Extension Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "A Chrome Extension built for Facebook Desktop to help protect users from scams and suspicious activity while browsing.",
+      stack: ["JavaScript", "Chrome Extension"],
+      repoUrl: "https://github.com/tippytaptip66/facebook-scam-guard"
+    },
+    {
+      title: "techweek-2026",
+      subtitle: "TechWeek 2026 event website",
+      image: "assets/images/project-techweek.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Frontend Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Responsive event website for TechWeek 2026, styled with modern CSS and deployed on GitHub Pages.",
+      stack: ["CSS", "HTML", "GitHub Pages"],
+      repoUrl: "https://github.com/tippytaptip66/techweek-2026",
+      liveUrl: "https://tippytaptip66.github.io/techweek-2026/"
+    },
+    {
+      title: "HCI-BOD3G4",
+      subtitle: "Human-Computer Interaction web application",
+      image: "assets/images/project-hci-bod3g4.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Frontend Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Interactive Human-Computer Interaction project built with JavaScript and published live on GitHub Pages.",
+      stack: ["JavaScript", "HTML", "CSS"],
+      repoUrl: "https://github.com/tippytaptip66/HCI-BOD3G4",
+      liveUrl: "https://tippytaptip66.github.io/HCI-BOD3G4/"
+    },
+    {
+      title: "MagaaralSmartEval",
+      subtitle: "Student evaluation system in Java",
+      image: "assets/images/project-magaaral.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Java Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Java-based smart student evaluation application designed to streamline academic assessment and record management.",
+      stack: ["Java"],
+      repoUrl: "https://github.com/tippytaptip66/MagaaralSmartEval"
+    },
+    {
+      title: "Augmented-Reality-MASTER_MER",
+      subtitle: "Augmented Reality project in Rust",
+      image: "assets/images/project-ar-master.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "AR Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Augmented Reality repository built with Rust.",
+      stack: ["Rust", "AR"],
+      repoUrl: "https://github.com/tippytaptip66/Augmented-Reality-MASTER_MER"
+    },
+    {
+      title: "Ariseflix",
+      subtitle: "Media & streaming project in Rust",
+      image: "assets/images/project-ariseflix.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Streaming/media project repository written in Rust.",
+      stack: ["Rust"],
+      repoUrl: "https://github.com/tippytaptip66/Ariseflix"
+    },
+    {
+      title: "PDFmer",
+      subtitle: "PDF utility project",
+      image: "assets/images/project-pdfmer.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "PDF utility and document workflow repository.",
+      stack: ["PDF", "Utilities"],
+      repoUrl: "https://github.com/tippytaptip66/PDFmer"
+    },
+    {
+      title: "HCI2",
+      subtitle: "Human-Computer Interaction project II",
+      image: "assets/images/project-hci2.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Frontend Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Web interface project for Human-Computer Interaction coursework.",
+      stack: ["HTML", "CSS"],
+      repoUrl: "https://github.com/tippytaptip66/HCI2"
+    },
+    {
+      title: "HCI",
+      subtitle: "Human-Computer Interaction project",
+      image: "assets/images/project-hci.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Frontend Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Web UI project for Human-Computer Interaction coursework.",
+      stack: ["HTML", "CSS"],
+      repoUrl: "https://github.com/tippytaptip66/HCI"
+    },
+    {
+      title: "CS211-2501",
+      subtitle: "CS211 coursework repository",
+      image: "assets/images/project-cs211.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "CS Undergraduate",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Computer Science CS211 coursework and web project repository.",
+      stack: ["HTML"],
+      repoUrl: "https://github.com/tippytaptip66/CS211-2501"
+    },
+    {
+      title: "my-portfolio",
+      subtitle: "Personal Bento portfolio website",
+      image: "assets/images/project-myportfolio.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Portfolio Author",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Interactive Bento-grid developer portfolio with an animated Vanta.js TRUNK background, project gallery, skills grid, and experience timeline.",
+      stack: ["HTML", "CSS", "JavaScript", "Vanta.js"],
+      repoUrl: "https://github.com/tippytaptip66/my-portfolio",
+      liveUrl: "https://tippytaptip66.github.io/my-portfolio/"
     }
   ],
 
