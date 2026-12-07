@@ -1,6 +1,6 @@
-# Bento Portfolio — Customization & Image Guide
+# Bento Portfolio — Customization, Default Text & Image Guide
 
-A mirrored dark Bento-grid developer portfolio inspired by [tadashiamano.vercel.app](https://tadashiamano.vercel.app/).  
+A dark Bento-grid developer portfolio with an animated **Vanta.js TRUNK** background, interactive project gallery, profile stories, experience timeline, skills grid, and testimonial carousel.  
 Built with zero build tools (**HTML + CSS + Vanilla JS**), so you can edit text, swap images, and deploy anywhere in minutes.
 
 ---
@@ -12,11 +12,47 @@ portfolio/
 ├── index.html          # Page markup, Welcome Modal, and 5 fullscreen overlays
 ├── styles.css          # Design tokens, Bento grid layout, responsive rules, animations
 ├── data.js             # ⭐ All editable content (profile, projects, skills, testimonials, links)
-├── app.js              # Interactive logic (confetti, follower counter, overlays, lightbox, keyboard nav)
-├── README.md           # This tutorial
+├── app.js              # Interactive logic (Vanta background, confetti, followers, overlays, lightbox)
+├── README.md           # This guide
 └── assets/
     └── images/         # ⭐ Put all your custom PNG/JPG/WebP/SVG images here
 ```
+
+---
+
+## 📝 Guide: Replacing the Default Text (`the fox and the sheep jump over the wall`)
+
+All personal details (names, handles, locations, emails, phone numbers, company names, client names, and personal stories) have been replaced with the placeholder phrase:
+
+> **`the fox and the sheep jump over the wall`**
+
+Use the table below to replace every placeholder in **`data.js`** (and **`index.html`** `<meta>` tags) with your own information:
+
+| Section in `data.js` | Field | What to Put Instead of `the fox and the sheep jump over the wall` |
+| --- | --- | --- |
+| `profile` | `fullName` | Your full name (e.g. `"Alex Rivera"`) |
+| `profile` | `handle` | Your username or handle (e.g. `"alexrivera"`) |
+| `profile` | `location` | Your city & country (e.g. `"Austin, US"`) |
+| `profile` | `companies` | Companies or teams you work with (e.g. `"Acme Labs \| Studio X"`) |
+| `profile.links[]` | `label` & `href` | Your email (`"mailto:you@example.com"`) and GitHub/LinkedIn URL (`"https://github.com/yourhandle"`) |
+| `stories[]` | `title` & `body` | 5 short story titles & paragraphs about your background, workflow, or interests |
+| `experience[]` | `company` & `description` | Company name + location (e.g. `"Acme Corp · Remote"`) and 1–2 sentences on what you built |
+| `projects[]` | `subtitle` | One-line summary of the project |
+| `projects[]` | `clientName` & `clientRole` | Client's name (or `"Internal Project"`) and their role/company |
+| `projects[]` | `description` | 2–4 sentences describing the problem, stack, and what you delivered |
+| `testimonials[]` | `quote`, `author`, `role` | Client's quote, their name, and their title/company |
+| `contacts[]` | `label` & `href` | Platform name (`"Telegram"`, `"WhatsApp"`, `"Email"`, etc.) and your invite/contact URL (`"https://t.me/..."`, `"https://wa.me/..."`, `"mailto:..."`) |
+
+### Also Check `index.html`
+
+At the top of `index.html`, replace `"the fox and the sheep jump over the wall"` in:
+- `<title>` (browser tab title)
+- `<meta name="description">`, `<meta name="application-name">`, `<meta name="creator">`
+- `<meta property="og:title">`, `<meta property="og:description">`
+- `<meta name="twitter:title">`, `<meta name="twitter:description">`
+- `.section-intro` inside `#overlay-experience` (short 1-line intro above your experience timeline)
+
+> **Quick Tip:** Search your project for `the fox and the sheep jump over the wall` in VS Code (`Ctrl+Shift+F`) to make sure you haven't missed any placeholder!
 
 ---
 
@@ -65,7 +101,7 @@ profile: {
 1. Drop your project screenshots into `assets/images/` (recommended: **16:9** landscape, e.g. `1280×720` or `1600×900` `.png`/`.webp`):
    - Example: `assets/images/project-my-app.png`
 2. Drop client avatars into `assets/images/` (square `1:1`, e.g. `200×200`):
-   - Example: `assets/images/avatar-alice.jpg`
+   - Example: `assets/images/avatar-client.jpg`
 3. Open `data.js` and edit or add an entry in `projects`:
 
 ```js
@@ -74,9 +110,9 @@ projects: [
     title: "My Awesome App",
     subtitle: "Short one-line summary of the project",
     image: "assets/images/project-my-app.png",
-    clientName: "Alice",
+    clientName: "Client Name",
     clientRole: "Founder of Acme",
-    clientAvatar: "assets/images/avatar-alice.jpg",
+    clientAvatar: "assets/images/avatar-client.jpg",
     description: "Describe what you built, the problem you solved, and your role.",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"]
   },
@@ -107,52 +143,13 @@ The **Skills** card on the main grid automatically displays the total count (`da
 
 ---
 
-### 4. Update Testimonials & Contact Links
+## 🎨 Customizing Colors & Animated Background
 
-- **Testimonials**: Edit `PORTFOLIO_DATA.testimonials` in `data.js` (quote, author, role, and `avatar` path).
-- **Contact Info**: Edit `PORTFOLIO_DATA.contacts` in `data.js`:
-
-```js
-contacts: [
-  {
-    label: "Telegram",
-    href: "https://t.me/yourusername",
-    icon: "assets/images/telegram.svg",
-    bg: "#0088cc"
-  },
-  {
-    label: "Email",
-    href: "mailto:you@example.com",
-    icon: "assets/images/google.svg",
-    bg: "#ffffff"
-  }
-]
-```
-
----
-
-## 🎨 Customizing Colors & Fonts
-
-Open `styles.css` and edit the CSS variables at the top of the file:
-
-```css
-:root {
-  --background: #000000;
-  --foreground: #ecedee;
-  --card: #18181b;
-  --primary: #006fee;
-  --secondary: #9353d3;
-  --success: #17c964;
-  --warning: #f5a524;
-  --danger: #f31260;
-}
-```
+- **Theme colors**: Edit the `:root` CSS variables at the top of `styles.css`.
+- **Vanta.js TRUNK background**: Edit the `VANTA.TRUNK({ ... })` config at the top of `app.js` (`backgroundColor`, `color`, `spacing`, `chaos`).
 
 ---
 
 ## 🌐 Deploying
 
-Since this is a static site with zero build steps, you can drag-and-drop or push the folder directly to:
-- **Vercel** (`vercel --prod` or import GitHub repo)
-- **Netlify** (drag & drop the `portfolio/` folder)
-- **GitHub Pages** (push to `main` and enable Pages on `/` root)
+Since this is a static site with zero build steps, you can deploy the folder directly to **GitHub Pages**, **Netlify**, or **Vercel**.

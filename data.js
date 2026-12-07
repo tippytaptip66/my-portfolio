@@ -1,18 +1,18 @@
 /**
  * PORTFOLIO DATA CONFIGURATION
  * ----------------------------
- * Edit this file to customize your name, headlines, stories, experience,
- * skills, projects, testimonials, contact links, and image paths.
- * See README.md for a step-by-step tutorial on adding your own images.
+ * Default placeholder text ("the fox and the sheep jump over the wall") is used
+ * for all personal fields (name, handle, location, email, links, stories,
+ * client names, and contact URLs).
+ * See README.md for a step-by-step guide on replacing this default text and
+ * adding your own images.
  */
-const PLACEHOLDER_TEXT = "The fox and the sheep jump over the wall.";
-
 window.PORTFOLIO_DATA = {
   profile: {
-    fullName: PLACEHOLDER_TEXT,
-    handle: PLACEHOLDER_TEXT,
-    location: PLACEHOLDER_TEXT,
-    companies: PLACEHOLDER_TEXT,
+    fullName: "the fox and the sheep jump over the wall",
+    handle: "the fox and the sheep jump over the wall",
+    location: "the fox and the sheep jump over the wall",
+    companies: "the fox and the sheep jump over the wall",
     portraitImage: "assets/images/me.svg",
     avatarImage: "assets/images/me-avatar.svg",
     heartsImage: "assets/images/hearts.svg",
@@ -22,8 +22,8 @@ window.PORTFOLIO_DATA = {
     initialFollowers: 2127,
     experienceYears: 8,
     links: [
-      { label: PLACEHOLDER_TEXT, href: "#" },
-      { label: PLACEHOLDER_TEXT, href: "#" }
+      { label: "the fox and the sheep jump over the wall", href: "#" },
+      { label: "the fox and the sheep jump over the wall", href: "#" }
     ]
   },
 
@@ -35,47 +35,62 @@ window.PORTFOLIO_DATA = {
   ],
 
   stories: [
-    { title: "Story 01", body: PLACEHOLDER_TEXT },
-    { title: "Story 02", body: PLACEHOLDER_TEXT },
-    { title: "Story 03", body: PLACEHOLDER_TEXT },
-    { title: "Story 04", body: PLACEHOLDER_TEXT },
-    { title: "Story 05", body: PLACEHOLDER_TEXT }
+    {
+      title: "the fox and the sheep jump over the wall",
+      body: "the fox and the sheep jump over the wall"
+    },
+    {
+      title: "the fox and the sheep jump over the wall",
+      body: "the fox and the sheep jump over the wall"
+    },
+    {
+      title: "the fox and the sheep jump over the wall",
+      body: "the fox and the sheep jump over the wall"
+    },
+    {
+      title: "the fox and the sheep jump over the wall",
+      body: "the fox and the sheep jump over the wall"
+    },
+    {
+      title: "the fox and the sheep jump over the wall",
+      body: "the fox and the sheep jump over the wall"
+    }
   ],
 
   experience: [
     {
       role: "Full Stack Engineer",
       period: "2018 — Present",
-      company: PLACEHOLDER_TEXT,
-      description: PLACEHOLDER_TEXT,
+      company: "the fox and the sheep jump over the wall",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "TypeScript", "Node.js", "Solidity", "AWS"]
     },
     {
       role: "Full Stack Engineer",
       period: "2023 — Present",
-      company: PLACEHOLDER_TEXT,
-      description: PLACEHOLDER_TEXT,
+      company: "the fox and the sheep jump over the wall",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "Strapi"]
     },
     {
       role: "Full Stack Engineer",
       period: "2023 — Present",
-      company: PLACEHOLDER_TEXT,
-      description: PLACEHOLDER_TEXT,
+      company: "the fox and the sheep jump over the wall",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "TypeScript", "GSAP", "Strapi"]
     },
     {
       role: "Collaborator",
       period: "2023 — Present",
-      company: PLACEHOLDER_TEXT,
-      description: PLACEHOLDER_TEXT,
+      company: "the fox and the sheep jump over the wall",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "TypeScript", "Tailwind CSS"]
     },
     {
       role: "Frontend Developer",
       period: "2022 — 2023",
-      company: PLACEHOLDER_TEXT,
-      description: PLACEHOLDER_TEXT,
+      company: "the fox and the sheep jump over the wall",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Angular", "Tailwind CSS", "SVG"]
     }
   ],
@@ -106,131 +121,191 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       title: "Building Safe",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-building-safe.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-nicholas.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "Tailwind CSS", "TypeScript"]
     },
     {
       title: "Wellwear",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-wellwear.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
       clientAvatar: "assets/images/avatar-default.svg",
-      description: PLACEHOLDER_TEXT,
+      description: "the fox and the sheep jump over the wall",
       stack: ["Shopify", "Liquid", "CSS"]
     },
     {
       title: "TropismLabs",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-tropism.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-nicholas.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "Tailwind CSS", "TypeScript", "Hedera", "Expo"]
     },
     {
       title: "Landao",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-landao.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-landao.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "Tailwind CSS", "TypeScript", "Smart Contract", "Wagmi"]
     },
     {
       title: "DKWH",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-dkwh.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-jeff.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "Tailwind CSS", "TypeScript", "Prisma", "Wagmi"]
     },
     {
       title: "Farmineland",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-farmineland.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-wender.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "Tailwind CSS", "TypeScript", "Smart Contract", "Postgres"]
     },
     {
       title: "SDR Solution",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-sdr.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
       clientAvatar: "assets/images/avatar-default.svg",
-      description: PLACEHOLDER_TEXT,
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "Tailwind CSS", "TypeScript", "AWS", "ShadcnUI"]
     },
     {
       title: "Lerahealth",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-lerahealth.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-rob.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "Tailwind CSS", "TypeScript", "Gsap", "Strapi CMS"]
     },
     {
       title: "Perazam",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-perazam.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-abbie.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Next.js", "Tailwind CSS", "TypeScript"]
     },
     {
       title: "SportsBlog",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-sportsblog.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-jon.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["React", "Django", "Postgres", "RESTful API"]
     },
     {
       title: "Ceras Health",
-      subtitle: PLACEHOLDER_TEXT,
+      subtitle: "the fox and the sheep jump over the wall",
       image: "assets/images/project-cerashealth.svg",
-      clientName: PLACEHOLDER_TEXT,
-      clientRole: PLACEHOLDER_TEXT,
-      clientAvatar: "assets/images/avatar-udaya.svg",
-      description: PLACEHOLDER_TEXT,
+      clientName: "the fox and the sheep jump over the wall",
+      clientRole: "the fox and the sheep jump over the wall",
+      clientAvatar: "assets/images/avatar-default.svg",
+      description: "the fox and the sheep jump over the wall",
       stack: ["Angular", "Tailwind CSS", "SVG"]
     }
   ],
 
   testimonials: [
-    { quote: PLACEHOLDER_TEXT, author: PLACEHOLDER_TEXT, role: PLACEHOLDER_TEXT, avatar: "assets/images/avatar-nicholas.svg" },
-    { quote: PLACEHOLDER_TEXT, author: PLACEHOLDER_TEXT, role: PLACEHOLDER_TEXT, avatar: "assets/images/avatar-default.svg" },
-    { quote: PLACEHOLDER_TEXT, author: PLACEHOLDER_TEXT, role: PLACEHOLDER_TEXT, avatar: "assets/images/avatar-nicholas.svg" },
-    { quote: PLACEHOLDER_TEXT, author: PLACEHOLDER_TEXT, role: PLACEHOLDER_TEXT, avatar: "assets/images/avatar-landao.svg" },
-    { quote: PLACEHOLDER_TEXT, author: PLACEHOLDER_TEXT, role: PLACEHOLDER_TEXT, avatar: "assets/images/avatar-jeff.svg" },
-    { quote: PLACEHOLDER_TEXT, author: PLACEHOLDER_TEXT, role: PLACEHOLDER_TEXT, avatar: "assets/images/avatar-abbie.svg" },
-    { quote: PLACEHOLDER_TEXT, author: PLACEHOLDER_TEXT, role: PLACEHOLDER_TEXT, avatar: "assets/images/avatar-rob.svg" },
-    { quote: PLACEHOLDER_TEXT, author: PLACEHOLDER_TEXT, role: PLACEHOLDER_TEXT, avatar: "assets/images/avatar-wender.svg" }
+    {
+      quote: "the fox and the sheep jump over the wall",
+      author: "the fox and the sheep jump over the wall",
+      role: "the fox and the sheep jump over the wall",
+      avatar: "assets/images/avatar-default.svg"
+    },
+    {
+      quote: "the fox and the sheep jump over the wall",
+      author: "the fox and the sheep jump over the wall",
+      role: "the fox and the sheep jump over the wall",
+      avatar: "assets/images/avatar-default.svg"
+    },
+    {
+      quote: "the fox and the sheep jump over the wall",
+      author: "the fox and the sheep jump over the wall",
+      role: "the fox and the sheep jump over the wall",
+      avatar: "assets/images/avatar-default.svg"
+    },
+    {
+      quote: "the fox and the sheep jump over the wall",
+      author: "the fox and the sheep jump over the wall",
+      role: "the fox and the sheep jump over the wall",
+      avatar: "assets/images/avatar-default.svg"
+    },
+    {
+      quote: "the fox and the sheep jump over the wall",
+      author: "the fox and the sheep jump over the wall",
+      role: "the fox and the sheep jump over the wall",
+      avatar: "assets/images/avatar-default.svg"
+    },
+    {
+      quote: "the fox and the sheep jump over the wall",
+      author: "the fox and the sheep jump over the wall",
+      role: "the fox and the sheep jump over the wall",
+      avatar: "assets/images/avatar-default.svg"
+    },
+    {
+      quote: "the fox and the sheep jump over the wall",
+      author: "the fox and the sheep jump over the wall",
+      role: "the fox and the sheep jump over the wall",
+      avatar: "assets/images/avatar-default.svg"
+    },
+    {
+      quote: "the fox and the sheep jump over the wall",
+      author: "the fox and the sheep jump over the wall",
+      role: "the fox and the sheep jump over the wall",
+      avatar: "assets/images/avatar-default.svg"
+    }
   ],
 
   contacts: [
-    { label: PLACEHOLDER_TEXT, href: "#", icon: "assets/images/teams.svg", bg: "#7b53d6" },
-    { label: PLACEHOLDER_TEXT, href: "#", icon: "assets/images/telegram.svg", bg: "#0088cc" },
-    { label: PLACEHOLDER_TEXT, href: "#", icon: "assets/images/whatsapp.svg", bg: "#25d366" },
-    { label: PLACEHOLDER_TEXT, href: "#", icon: "assets/images/google.svg", bg: "#ffffff" }
+    {
+      label: "the fox and the sheep jump over the wall",
+      href: "#",
+      icon: "assets/images/teams.svg",
+      bg: "#7b53d6"
+    },
+    {
+      label: "the fox and the sheep jump over the wall",
+      href: "#",
+      icon: "assets/images/telegram.svg",
+      bg: "#0088cc"
+    },
+    {
+      label: "the fox and the sheep jump over the wall",
+      href: "#",
+      icon: "assets/images/whatsapp.svg",
+      bg: "#25d366"
+    },
+    {
+      label: "the fox and the sheep jump over the wall",
+      href: "#",
+      icon: "assets/images/google.svg",
+      bg: "#ffffff"
+    }
   ]
 };
