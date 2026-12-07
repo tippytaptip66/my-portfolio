@@ -466,6 +466,7 @@ img {
   width: 96px;
   height: 96px;
   object-fit: contain;
+  border-radius: 16px;
 }
 
 @media (min-width: 768px) {

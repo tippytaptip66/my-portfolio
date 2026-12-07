@@ -243,8 +243,8 @@
   // ---------------------------------------------------------------------------
   // Followers Counter (persists in localStorage; toast on repeat click)
   // ---------------------------------------------------------------------------
-  const FOLLOW_KEY = "portfolio_has_followed";
-  const FOLLOW_COUNT_KEY = "portfolio_follower_count";
+  const FOLLOW_KEY = "portfolio_has_followed_v2";
+  const FOLLOW_COUNT_KEY = "portfolio_follower_count_v2";
   const followersCountEl = document.getElementById("followers-count");
   const followersLabelEl = document.getElementById("followers-label");
 

@@ -1,309 +1,159 @@
 /**
  * PORTFOLIO DATA CONFIGURATION
  * ----------------------------
- * Default placeholder text ("the fox and the sheep jump over the wall") is used
- * for all personal fields (name, handle, location, email, links, stories,
- * client names, and contact URLs).
- * See README.md for a step-by-step guide on replacing this default text and
- * adding your own images.
+ * Populated from Elmer V. Bacoro's resume.
  */
 window.PORTFOLIO_DATA = {
   profile: {
-    fullName: "the fox and the sheep jump over the wall",
-    handle: "the fox and the sheep jump over the wall",
-    location: "the fox and the sheep jump over the wall",
-    companies: "the fox and the sheep jump over the wall",
+    fullName: "Elmer Bacoro",
+    handle: "bacoroelmer",
+    location: "Calamba, Laguna, Philippines",
+    companies: "DOLE - IIPESO | City College of Calamba",
     portraitImage: "assets/images/portrait.png",
     avatarImage: "assets/images/portrait.png",
-    heartsImage: "assets/images/hearts.svg",
-    testimonialImage: "assets/images/testimonial.svg",
-    projectsStat: "58+",
-    projectsSubtitle: "Completed 58+ Projects",
-    initialFollowers: 2127,
-    experienceYears: 8,
+    heartsImage: "assets/images/hearts.png",
+    testimonialImage: "assets/images/testimonial.png",
+    projectsStat: "2+",
+    projectsSubtitle: "Completed 2+ Projects",
+    initialFollowers: 36,
+    experienceYears: "1y 2m",
     links: [
-      { label: "the fox and the sheep jump over the wall", href: "#" },
-      { label: "the fox and the sheep jump over the wall", href: "#" }
+      { label: "bacoroelmer@gmail.com", href: "mailto:bacoroelmer@gmail.com" },
+      { label: "09455703860", href: "tel:09455703860" },
+      { label: "github.com/tippytaptip66", href: "https://github.com/tippytaptip66" }
     ]
   },
 
   headlines: [
-    "Full Stack Developer",
-    "Frontend Developer",
-    "Backend Developer",
-    "Web3 Full Stack Developer"
+    "Mobile Developer",
+    "AI Automation Specialist",
+    "Computer Science Undergraduate",
+    "AR & ML Developer"
   ],
 
   stories: [
     {
-      title: "the fox and the sheep jump over the wall",
-      body: "the fox and the sheep jump over the wall"
+      title: "Summary",
+      body: "Computer Science undergraduate and mobile developer specializing in AI-driven automation, building Android, iOS, and cross-platform apps with Kotlin, Dart, and C#. Eager to build user-centered apps and keep growing through collaborative work."
     },
     {
-      title: "the fox and the sheep jump over the wall",
-      body: "the fox and the sheep jump over the wall"
+      title: "PCBuildAR & On-Device AI",
+      body: "Built an AR learning app that uses an on-device YOLOv8 model (ONNX, Unity Inference Engine) to identify PC hardware in real time—complete with an AR assembly room, compatibility checking, and adaptive spaced-repetition quizzes."
     },
     {
-      title: "the fox and the sheep jump over the wall",
-      body: "the fox and the sheep jump over the wall"
+      title: "Automation & Architecture",
+      body: "Experienced in integrating Object Detection and Machine Learning, automating intelligent workflows, and designing interactive interfaces with a strong foundation in state management, relational databases, mobile architecture, and backend technologies."
     },
     {
-      title: "the fox and the sheep jump over the wall",
-      body: "the fox and the sheep jump over the wall"
-    },
-    {
-      title: "the fox and the sheep jump over the wall",
-      body: "the fox and the sheep jump over the wall"
+      title: "Education & Awards",
+      body: "Pursuing a Bachelor of Science in Computer Science at City College of Calamba (Aug 2024 – Present). 3rd Place at DCI Hackathon 2025 (The Howl and the Brave) and Finalist at DCI Hackathon 2026 (Digital Wizards)."
     }
   ],
 
   experience: [
     {
-      role: "Full Stack Engineer",
-      period: "2018 — Present",
-      company: "the fox and the sheep jump over the wall",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "TypeScript", "Node.js", "Solidity", "AWS"]
+      role: "Special Employment for Students",
+      period: "Aug 2025 — Present",
+      company: "DOLE - IIPESO · Calamba, Philippines",
+      description: "Entered data into spreadsheets and databases with strong attention to accuracy and completeness. Verified source documents against system records, organized digital files for easy retrieval, and updated customer and internal records following confidentiality procedures.",
+      stack: ["Data Management", "Spreadsheets", "Databases", "Verification"]
     },
     {
-      role: "Full Stack Engineer",
-      period: "2023 — Present",
-      company: "the fox and the sheep jump over the wall",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Strapi"]
+      role: "Virtual Assistant — Legal Document Typing",
+      period: "Jan 2026 — Jun 2026",
+      company: "Self Employed · Remote",
+      description: "Managed client communications and scheduling to enhance productivity and organization. Developed efficient filing systems, conducted research and compiled reports, and trained new clients on utilizing digital platforms effectively.",
+      stack: ["Documentation", "Filing Systems", "Research", "Client Training"]
     },
     {
-      role: "Full Stack Engineer",
-      period: "2023 — Present",
-      company: "the fox and the sheep jump over the wall",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "TypeScript", "GSAP", "Strapi"]
-    },
-    {
-      role: "Collaborator",
-      period: "2023 — Present",
-      company: "the fox and the sheep jump over the wall",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "TypeScript", "Tailwind CSS"]
-    },
-    {
-      role: "Frontend Developer",
-      period: "2022 — 2023",
-      company: "the fox and the sheep jump over the wall",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Angular", "Tailwind CSS", "SVG"]
+      role: "B.S. in Computer Science (Undergraduate)",
+      period: "Aug 2024 — Present",
+      company: "City College of Calamba · Calamba, Philippines",
+      description: "3rd Place — DCI Hackathon 2025 (The Howl and the Brave). Finalist — DCI Hackathon 2026 (Digital Wizards).",
+      stack: ["Kotlin", "Dart", "Python", "Java", "C#", "SQL"]
     }
   ],
 
   skills: [
-    { name: "HTML", years: "7y", tier: "danger", icon: "assets/images/html.svg" },
-    { name: "CSS", years: "7y", tier: "danger", icon: "assets/images/css.svg" },
-    { name: "JavaScript", years: "7y", tier: "danger", icon: "assets/images/javascript.svg" },
-    { name: "TypeScript", years: "6y", tier: "primary", icon: "assets/images/typescript.svg" },
-    { name: "Tailwind", years: "5y", tier: "primary", icon: "assets/images/tailwindcss.svg" },
-    { name: "ReactJS", years: "5y", tier: "primary", icon: "assets/images/react.svg" },
-    { name: "NextJS", years: "5y", tier: "primary", icon: "assets/images/nextjs.svg" },
-    { name: "Angular", years: "5y", tier: "primary", icon: "assets/images/angular.svg" },
-    { name: "GSAP", years: "3y", tier: "secondary", icon: "assets/images/gsap.svg" },
-    { name: "Figma", years: "6y", tier: "primary", icon: "assets/images/figma.svg" },
-    { name: "NodeJS", years: "5y", tier: "primary", icon: "assets/images/nodejs.svg" },
-    { name: "PHP", years: "6y", tier: "primary", icon: "assets/images/php.svg" },
-    { name: "Python", years: "4y", tier: "secondary", icon: "assets/images/python.svg" },
-    { name: "GraphQL", years: "4y", tier: "secondary", icon: "assets/images/graphql.svg" },
-    { name: "Postgres", years: "4y", tier: "secondary", icon: "assets/images/postgresql.svg" },
-    { name: "Strapi", years: "3y", tier: "secondary", icon: "assets/images/strapi.svg" },
-    { name: "Docker", years: "4y", tier: "secondary", icon: "assets/images/docker.svg" },
-    { name: "AWS", years: "4y", tier: "secondary", icon: "assets/images/aws.svg" },
-    { name: "Solidity", years: "4y", tier: "secondary", icon: "assets/images/solidity.svg" },
-    { name: "GitHub", years: "7y", tier: "danger", icon: "assets/images/github.svg" }
+    { name: "Kotlin", years: "1y", tier: "primary", icon: "assets/images/kotlin.svg" },
+    { name: "Dart", years: "1y", tier: "primary", icon: "assets/images/dart.svg" },
+    { name: "Python", years: "1y", tier: "primary", icon: "assets/images/python.svg" },
+    { name: "SQL", years: "1y", tier: "primary", icon: "assets/images/sql.svg" },
+    { name: "C#", years: "1y", tier: "primary", icon: "assets/images/csharp.svg" },
+    { name: "Java", years: "1y", tier: "primary", icon: "assets/images/java.svg" },
+    { name: "Android", years: "1y", tier: "secondary", icon: "assets/images/android.svg" },
+    { name: "Flutter", years: "1y", tier: "secondary", icon: "assets/images/flutter.svg" },
+    { name: "Unity", years: "1y", tier: "secondary", icon: "assets/images/unity.svg" },
+    { name: "ARCore", years: "1y", tier: "secondary", icon: "assets/images/arcore.svg" },
+    { name: "YOLOv8", years: "1y", tier: "danger", icon: "assets/images/yolo.svg" },
+    { name: "ONNX", years: "1y", tier: "danger", icon: "assets/images/onnx.svg" },
+    { name: "OCR", years: "1y", tier: "danger", icon: "assets/images/ocr.svg" },
+    { name: "PostgreSQL", years: "1y", tier: "secondary", icon: "assets/images/postgresql.svg" },
+    { name: "MySQL", years: "1y", tier: "secondary", icon: "assets/images/mysql.svg" },
+    { name: "Firebase", years: "1y", tier: "secondary", icon: "assets/images/firebase.svg" },
+    { name: "GitHub", years: "1y", tier: "primary", icon: "assets/images/github.svg" }
   ],
 
   projects: [
     {
-      title: "Building Safe",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-building-safe.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "Tailwind CSS", "TypeScript"]
+      title: "PCBuildAR: AR PC Assembly Trainer",
+      subtitle: "On-device YOLOv8 object detection & AR PC building trainer",
+      image: "assets/images/project-pcbuildar.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Mobile & AR Developer",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Deployed an on-device YOLO model (ONNX, Unity Inference Engine) that detects motherboards, GPUs, CPUs, and RAM in real time using non-maximum suppression for clean bounding boxes. Built an AR assembly room with AR Foundation where users place a life-size virtual PC case, drag, snap, and cable 3D components with real-time compatibility checking, adaptive spaced-repetition quizzes, a 3D component dictionary, and a sequence matching algorithm.",
+      stack: ["Unity", "C#", "AR Foundation", "ARCore", "YOLOv8", "ONNX"]
     },
     {
-      title: "Wellwear",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-wellwear.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Shopify", "Liquid", "CSS"]
-    },
-    {
-      title: "TropismLabs",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-tropism.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "Tailwind CSS", "TypeScript", "Hedera", "Expo"]
-    },
-    {
-      title: "Landao",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-landao.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "Tailwind CSS", "TypeScript", "Smart Contract", "Wagmi"]
-    },
-    {
-      title: "DKWH",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-dkwh.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "Tailwind CSS", "TypeScript", "Prisma", "Wagmi"]
-    },
-    {
-      title: "Farmineland",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-farmineland.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "Tailwind CSS", "TypeScript", "Smart Contract", "Postgres"]
-    },
-    {
-      title: "SDR Solution",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-sdr.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "Tailwind CSS", "TypeScript", "AWS", "ShadcnUI"]
-    },
-    {
-      title: "Lerahealth",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-lerahealth.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "Tailwind CSS", "TypeScript", "Gsap", "Strapi CMS"]
-    },
-    {
-      title: "Perazam",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-perazam.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Next.js", "Tailwind CSS", "TypeScript"]
-    },
-    {
-      title: "SportsBlog",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-sportsblog.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["React", "Django", "Postgres", "RESTful API"]
-    },
-    {
-      title: "Ceras Health",
-      subtitle: "the fox and the sheep jump over the wall",
-      image: "assets/images/project-cerashealth.svg",
-      clientName: "the fox and the sheep jump over the wall",
-      clientRole: "the fox and the sheep jump over the wall",
-      clientAvatar: "assets/images/avatar-default.svg",
-      description: "the fox and the sheep jump over the wall",
-      stack: ["Angular", "Tailwind CSS", "SVG"]
+      title: "Grocerapp: Grocery Sales Management System",
+      subtitle: "Object-oriented Java & SQL grocery management application",
+      image: "assets/images/project-grocerapp.svg",
+      clientName: "Elmer Bacoro",
+      clientRole: "Final Project — Advanced OOP",
+      clientAvatar: "assets/images/portrait.png",
+      description: "Developed a grocery management application in Java (NetBeans) as the final project for Advanced Object-Oriented Programming, applying Encapsulation, Abstraction, and Polymorphism. Designed a relational database with tables for users, transactions, and transaction items, plus user login, cart and checkout, and sales summary reporting.",
+      stack: ["Java", "NetBeans", "SQL", "JDBC"]
     }
   ],
 
   testimonials: [
     {
-      quote: "the fox and the sheep jump over the wall",
-      author: "the fox and the sheep jump over the wall",
-      role: "the fox and the sheep jump over the wall",
-      avatar: "assets/images/avatar-default.svg"
+      quote: "DCI Hackathon 2025 — 3rd Place (The Howl and the Brave). Recognized for building impactful, user-centered software under hackathon timelines.",
+      author: "DCI Hackathon 2025",
+      role: "3rd Place · The Howl and the Brave",
+      avatar: "assets/images/portrait.png"
     },
     {
-      quote: "the fox and the sheep jump over the wall",
-      author: "the fox and the sheep jump over the wall",
-      role: "the fox and the sheep jump over the wall",
-      avatar: "assets/images/avatar-default.svg"
-    },
-    {
-      quote: "the fox and the sheep jump over the wall",
-      author: "the fox and the sheep jump over the wall",
-      role: "the fox and the sheep jump over the wall",
-      avatar: "assets/images/avatar-default.svg"
-    },
-    {
-      quote: "the fox and the sheep jump over the wall",
-      author: "the fox and the sheep jump over the wall",
-      role: "the fox and the sheep jump over the wall",
-      avatar: "assets/images/avatar-default.svg"
-    },
-    {
-      quote: "the fox and the sheep jump over the wall",
-      author: "the fox and the sheep jump over the wall",
-      role: "the fox and the sheep jump over the wall",
-      avatar: "assets/images/avatar-default.svg"
-    },
-    {
-      quote: "the fox and the sheep jump over the wall",
-      author: "the fox and the sheep jump over the wall",
-      role: "the fox and the sheep jump over the wall",
-      avatar: "assets/images/avatar-default.svg"
-    },
-    {
-      quote: "the fox and the sheep jump over the wall",
-      author: "the fox and the sheep jump over the wall",
-      role: "the fox and the sheep jump over the wall",
-      avatar: "assets/images/avatar-default.svg"
-    },
-    {
-      quote: "the fox and the sheep jump over the wall",
-      author: "the fox and the sheep jump over the wall",
-      role: "the fox and the sheep jump over the wall",
-      avatar: "assets/images/avatar-default.svg"
+      quote: "DCI Hackathon 2026 — Finalist (Digital Wizards). Selected among top teams for innovative AI-driven automation and interactive mobile/AR engineering.",
+      author: "DCI Hackathon 2026",
+      role: "Finalist · Digital Wizards",
+      avatar: "assets/images/portrait.png"
     }
   ],
 
   contacts: [
     {
-      label: "the fox and the sheep jump over the wall",
-      href: "#",
-      icon: "assets/images/teams.svg",
-      bg: "#7b53d6"
+      label: "GitHub",
+      href: "https://github.com/tippytaptip66",
+      icon: "assets/images/github.svg",
+      bg: "#18181b"
     },
     {
-      label: "the fox and the sheep jump over the wall",
-      href: "#",
+      label: "Phone",
+      href: "tel:09455703860",
       icon: "assets/images/telegram.svg",
       bg: "#0088cc"
     },
     {
-      label: "the fox and the sheep jump over the wall",
-      href: "#",
+      label: "WhatsApp",
+      href: "https://wa.me/639455703860",
       icon: "assets/images/whatsapp.svg",
       bg: "#25d366"
     },
     {
-      label: "the fox and the sheep jump over the wall",
-      href: "#",
+      label: "Email",
+      href: "mailto:bacoroelmer@gmail.com",
       icon: "assets/images/google.svg",
       bg: "#ffffff"
     }
