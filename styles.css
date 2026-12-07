@@ -555,9 +555,8 @@ img {
 /* Center Portrait Card */
 .card-portrait {
   height: 220px;
-  padding: 0;
-  overflow: hidden;
-  justify-content: center;
+  overflow: visible;
+  justify-content: flex-end;
   align-items: center;
 }
 
@@ -568,13 +567,31 @@ img {
 }
 
 .portrait-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  border-radius: 12px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 160px;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
   pointer-events: none;
   user-select: none;
+}
+
+@media (min-width: 640px) {
+  .portrait-img {
+    width: 200px;
+    max-height: 310px;
+  }
+}
+
+@media (min-width: 768px) {
+  .portrait-img {
+    width: 260px;
+    max-height: 360px;
+  }
 }
 
 /* Contact Info Card */
@@ -1061,6 +1078,8 @@ img {
   height: 220px;
   border-radius: 9999px;
   object-fit: cover;
+  object-position: center 20%;
+  background: linear-gradient(135deg, #4c1d95, #1e3a8a);
   margin-bottom: 6px;
 }
 
