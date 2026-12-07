@@ -634,6 +634,11 @@ img {
   border-radius: 12px;
 }
 
+.contact-tile img[src*="github.png"] {
+  object-fit: contain;
+  padding: 12px;
+}
+
 /* Welcome Modal */
 .modal-backdrop {
   position: fixed;
@@ -1335,6 +1340,11 @@ img {
   object-fit: contain;
   background: #09090b;
   padding: 4px;
+}
+
+.skill-icon[src*="github.png"] {
+  background: #ffffff;
+  padding: 6px;
 }
 
 .skill-badge {

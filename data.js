@@ -91,7 +91,7 @@ window.PORTFOLIO_DATA = {
     { name: "PostgreSQL", years: "1y", tier: "secondary", icon: "assets/images/postgresql.svg" },
     { name: "MySQL", years: "1y", tier: "secondary", icon: "assets/images/mysql.svg" },
     { name: "Firebase", years: "1y", tier: "secondary", icon: "assets/images/firebase.svg" },
-    { name: "GitHub", years: "1y", tier: "primary", icon: "assets/images/github.svg" }
+    { name: "GitHub", years: "1y", tier: "primary", icon: "assets/images/github.png" }
   ],
 
   projects: [
@@ -262,8 +262,8 @@ window.PORTFOLIO_DATA = {
     {
       label: "GitHub",
       href: "https://github.com/tippytaptip66",
-      icon: "assets/images/github.svg",
-      bg: "#18181b"
+      icon: "assets/images/github.png",
+      bg: "#ffffff"
     },
     {
       label: "Phone",
