@@ -197,17 +197,6 @@ window.PORTFOLIO_DATA = {
       repoUrl: "https://github.com/tippytaptip66/PDFmer"
     },
     {
-      title: "HCI2",
-      subtitle: "Human-Computer Interaction project II",
-      image: "assets/images/project-hci2.svg",
-      clientName: "Elmer Bacoro",
-      clientRole: "Frontend Developer",
-      clientAvatar: "assets/images/portrait.png",
-      description: "Web interface project for Human-Computer Interaction coursework.",
-      stack: ["HTML", "CSS"],
-      repoUrl: "https://github.com/tippytaptip66/HCI2"
-    },
-    {
       title: "HCI",
       subtitle: "Human-Computer Interaction project",
       image: "assets/images/project-hci.svg",
@@ -245,18 +234,11 @@ window.PORTFOLIO_DATA = {
 
   testimonials: [
     {
-      quote: "DCI Hackathon 2025 — 3rd Place (The Howl and the Brave). Recognized for building impactful, user-centered software under hackathon timelines.",
+      quote: "DCI Hackathon 2025 — Placer (The Howl and the Brave). Recognized for building impactful, user-centered software under hackathon timelines.",
       author: "DCI Hackathon 2025",
-      role: "3rd Place · The Howl and the Brave",
+      role: " Placer · The Howl and the Brave",
       avatar: "assets/images/portrait.png"
     },
-    {
-      quote: "DCI Hackathon 2026 — Finalist (Digital Wizards). Selected among top teams for innovative AI-driven automation and interactive mobile/AR engineering.",
-      author: "DCI Hackathon 2026",
-      role: "Finalist · Digital Wizards",
-      avatar: "assets/images/portrait.png"
-    }
-  ],
 
   contacts: [
     {
