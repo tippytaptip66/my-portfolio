@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="cuff" x1="25" y1="65" x2="65" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <radialGradient id="hand" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fde0c8"/>
+      <stop offset="65%" stop-color="#eab38f"/>
+      <stop offset="100%" stop-color="#c9855e"/>
+    </radialGradient>
+  </defs>
+  <!-- Thumb & Fist -->
+  <path d="M58 72 L78 32 C82 24 94 24 96 34 C98 44 92 58 90 64 L122 64 C132 64 136 74 130 82 C136 86 135 96 128 100 C133 105 130 114 123 116 C126 122 120 128 112 128 L68 128 C58 128 54 118 54 108 L54 78 Z" fill="url(#hand)"/>
+  <!-- Orange Cuff -->
+  <rect x="26" y="68" width="32" height="58" rx="10" transform="rotate(-10 26 68)" fill="url(#cuff)"/>
+  <circle cx="38" cy="112" r="4" fill="#ffffff" fill-opacity="0.7"/>
+</svg>

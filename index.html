@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The fox and the sheep jump over the wall.</title>
+  <meta name="description" content="The fox and the sheep jump over the wall." />
+  <meta name="application-name" content="The fox and the sheep jump over the wall." />
+  <meta name="keywords" content="Portfolio, Full Stack, Development, Frontend, Backend, Design, Web3" />
+  <meta name="creator" content="The fox and the sheep jump over the wall." />
+  <meta property="og:title" content="The fox and the sheep jump over the wall." />
+  <meta property="og:description" content="The fox and the sheep jump over the wall." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The fox and the sheep jump over the wall." />
+  <meta name="twitter:description" content="The fox and the sheep jump over the wall." />
+  <link rel="icon" href="assets/images/me-avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="antialiased bg-black text-foreground">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Container (top-right, react-hot-toast style) -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Bento Viewport -->
+  <main class="main-canvas">
+    <!-- Animated Vanta.js TRUNK Background -->
+    <div id="vanta-bg" class="vanta-bg" aria-hidden="true"></div>
+
+    <!-- Ambient Bottom Radial Glows -->
+    <div class="ambient-glow ambient-glow-purple" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-blue" aria-hidden="true"></div>
+
+    <!-- Bento Grid -->
+    <div id="bento-grid" class="bento-grid">
+      <!-- LEFT COLUMN (order-2 on mobile, order-1 on desktop) -->
+      <div class="col-left">
+        <!-- Project Complete Card -->
+        <button id="card-projects" type="button" class="bento-card card-surface card-hover card-projects" aria-label="Open Project Complete gallery">
+          <h6 class="card-title text-center">Project Complete</h6>
+          <div class="ring-wrapper">
+            <svg class="progress-ring" viewBox="0 0 150 150" aria-hidden="true">
+              <circle class="ring-track" cx="75" cy="75" r="65" />
+              <circle class="ring-fill" cx="75" cy="75" r="65" />
+            </svg>
+            <div class="ring-center">
+              <svg class="ring-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="ring-percent">100%</span>
+            </div>
+          </div>
+          <div class="card-metric-group">
+            <h4 id="projects-stat-number" class="card-stat">58+</h4>
+            <span id="projects-stat-label" class="card-subtitle">Completed 58+ Projects</span>
+          </div>
+        </button>
+
+        <!-- Total Followers Card -->
+        <button id="card-followers" type="button" class="bento-card card-surface card-hover card-followers" aria-label="Follow">
+          <h6 class="card-title text-center">Total Followers</h6>
+          <div class="card-illustration-wrap">
+            <img id="img-hearts" src="assets/images/hearts.svg" alt="Followers hearts" class="card-illustration" />
+          </div>
+          <div class="card-metric-group">
+            <h4 id="followers-count" class="card-stat">2127</h4>
+            <span id="followers-label" class="card-subtitle">2127 Users Followed</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- CENTER COLUMN (order-1 on mobile, order-2 on desktop, spans 2 cols) -->
+      <div class="col-center">
+        <!-- Top Row: Full Name + Headline -->
+        <div class="center-row">
+          <button id="card-name" type="button" class="bento-card card-primary card-hover card-small" aria-label="Open Profile and Stories">
+            <h6 class="card-title">Full Name</h6>
+            <h5 id="profile-full-name" class="card-name-value">The fox and the sheep jump over the wall.</h5>
+          </button>
+
+          <button id="card-headline" type="button" class="bento-card card-secondary card-hover card-small" aria-label="Cycle Headline">
+            <h6 class="card-title">Headline</h6>
+            <h5 id="headline-text" class="card-name-value">Full Stack Developer</h5>
+          </button>
+        </div>
+
+        <!-- Center Portrait Card (non-interactive, head overflows upward) -->
+        <div class="bento-card card-surface card-portrait">
+          <img id="img-portrait" src="assets/images/me.svg" alt="Portrait" class="portrait-img" />
+        </div>
+
+        <!-- Bottom Row: Experience + Skills -->
+        <div class="center-row">
+          <button id="card-experience" type="button" class="bento-card card-warning card-hover card-small card-stat-tile" aria-label="Open Technical Experience timeline">
+            <h6 class="card-title">Experience</h6>
+            <div class="big-stat-wrap">
+              <h1 id="experience-years" class="big-stat">8</h1>
+              <span class="big-stat-unit">y</span>
+            </div>
+          </button>
+
+          <button id="card-skills" type="button" class="bento-card card-success card-hover card-small card-stat-tile" aria-label="Open Skill Set">
+            <h6 class="card-title">Skills</h6>
+            <div class="big-stat-wrap">
+              <h1 id="skills-count" class="big-stat">20</h1>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (order-3 on mobile & desktop) -->
+      <div class="col-right">
+        <!-- Testimonial Card -->
+        <button id="card-testimonial" type="button" class="bento-card card-surface card-hover card-testimonial" aria-label="Open Client Testimonials">
+          <h6 class="card-title text-center">Testimonial</h6>
+          <div class="card-illustration-wrap">
+            <img id="img-testimonial" src="assets/images/testimonial.svg" alt="Testimonial thumbs up" class="card-illustration" />
+          </div>
+          <div class="card-metric-group">
+            <h4 id="testimonial-stat-number" class="card-stat">58+</h4>
+            <span id="testimonial-stat-label" class="card-subtitle">Completed 58+ Projects</span>
+          </div>
+        </button>
+
+        <!-- Contact Info Card (outer card does not scale; tiles inside scale on hover) -->
+        <div class="bento-card card-surface card-contact">
+          <h6 class="card-title text-center">Contact Info</h6>
+          <div id="contact-grid" class="contact-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Welcome Modal (shown on initial load with confetti) -->
+  <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-card">
+      <button id="welcome-x" type="button" class="modal-x" aria-label="Close welcome modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-header">
+        <h2 id="welcome-title" class="modal-title">👏 Hi Guest</h2>
+      </div>
+      <div class="modal-body">
+        <p>Thanks for stopping by! I’m really excited to share my work with you.</p>
+        <p>Just click on any card to dive deeper into the project details and see what I’ve been up to. Take your time, explore, and have fun!</p>
+      </div>
+      <div class="modal-footer">
+        <button id="welcome-close" type="button" class="btn-ghost-danger">Close</button>
+        <button id="welcome-start" type="button" class="btn-primary">Start Browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Overlay: Project Gallery -->
+  <div id="overlay-projects" class="fs-overlay" hidden role="dialog" aria-modal="true" aria-label="Projects Gallery">
+    <div class="fs-header">
+      <span id="project-counter" class="project-counter">01 / 11</span>
+      <button type="button" class="overlay-close-btn" data-close-overlay aria-label="Close projects overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="project-stage">
+      <div class="project-content">
+        <button id="project-image-trigger" type="button" class="project-hero-btn" aria-label="Open fullscreen image preview">
+          <img id="project-hero-img" src="" alt="" class="project-hero-img" />
+        </button>
+
+        <div class="project-meta">
+          <h2 id="project-title" class="project-title"></h2>
+          <p id="project-subtitle" class="project-subtitle"></p>
+
+          <div class="project-client">
+            <img id="project-client-avatar" src="" alt="" class="project-client-avatar" />
+            <div>
+              <div id="project-client-name" class="project-client-name"></div>
+              <div id="project-client-role" class="project-client-role"></div>
+            </div>
+          </div>
+
+          <div class="project-about-label">ABOUT THE PROJECT</div>
+          <p id="project-description" class="project-description"></p>
+
+          <div id="project-stack" class="pill-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-footer">
+      <button id="project-prev" type="button" class="circle-nav-btn" aria-label="Previous project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div id="project-thumbs" class="project-thumbs" role="tablist" aria-label="Project thumbnails"></div>
+      <button id="project-next" type="button" class="circle-nav-btn" aria-label="Next project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox for Project Image -->
+  <div id="project-lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightbox-close" type="button" class="overlay-close-btn lightbox-close" aria-label="Close image preview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+  </div>
+
+  <!-- Fullscreen Overlay: Profile & Stories -->
+  <div id="overlay-profile" class="fs-overlay" hidden role="dialog" aria-modal="true" aria-label="Profile and Stories">
+    <div class="fs-header fs-header-end">
+      <button type="button" class="overlay-close-btn" data-close-overlay aria-label="Close profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="profile-stage">
+      <div class="profile-grid">
+        <div class="profile-left">
+          <img id="profile-avatar" src="assets/images/me-avatar.svg" alt="Profile avatar" class="profile-avatar" />
+          <div id="profile-handle" class="profile-handle">The fox and the sheep jump over the wall.</div>
+          <div id="profile-location" class="profile-location">The fox and the sheep jump over the wall.</div>
+          <div id="profile-links" class="profile-links"></div>
+        </div>
+        <div class="profile-right">
+          <h2 id="profile-overlay-name" class="profile-overlay-name">The fox and the sheep jump over the wall.</h2>
+          <p id="profile-companies" class="profile-companies">The fox and the sheep jump over the wall.</p>
+
+          <div class="story-box">
+            <div class="story-header-row">
+              <span id="story-title" class="story-title">MY JOURNEY</span>
+              <span id="story-counter" class="story-counter">01 / 05</span>
+            </div>
+            <p id="story-body" class="story-body"></p>
+            <div class="story-controls">
+              <button id="story-prev" type="button" class="circle-nav-btn" aria-label="Previous story">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button id="story-next" type="button" class="circle-nav-btn" aria-label="Next story">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Overlay: Technical Experience -->
+  <div id="overlay-experience" class="fs-overlay" hidden role="dialog" aria-modal="true" aria-label="Technical Experience">
+    <div class="fs-header fs-header-end">
+      <button type="button" class="overlay-close-btn" data-close-overlay aria-label="Close experience">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="scroll-stage">
+      <div class="section-container">
+        <div class="section-kicker">TECHNICAL EXPERIENCE</div>
+        <h2 class="section-heading">Eight years, end to end</h2>
+        <p class="section-intro">The fox and the sheep jump over the wall.</p>
+        <div id="experience-timeline" class="timeline"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Overlay: Skill Set -->
+  <div id="overlay-skills" class="fs-overlay" hidden role="dialog" aria-modal="true" aria-label="Skill Set">
+    <div class="fs-header fs-header-end">
+      <button type="button" class="overlay-close-btn" data-close-overlay aria-label="Close skills">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="scroll-stage">
+      <div class="section-container">
+        <div class="section-kicker">SKILL SET</div>
+        <h2 class="section-heading">Tools I ship with</h2>
+        <p class="section-intro">A focused stack for product, backend, and Web3 — years on each tool marked on the badge.</p>
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Overlay: Testimonials Carousel -->
+  <div id="overlay-testimonial" class="fs-overlay" hidden role="dialog" aria-modal="true" aria-label="Testimonials">
+    <div class="fs-header fs-header-end">
+      <button type="button" class="overlay-close-btn" data-close-overlay aria-label="Close testimonials">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="testimonial-stage">
+      <button id="testimonial-prev" type="button" class="testimonial-arrow testimonial-arrow-left" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="testimonial-center">
+        <div class="quote-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+            <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+          </svg>
+        </div>
+        <div class="stars-row" aria-label="5 out of 5 stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <blockquote id="testimonial-quote" class="testimonial-quote"></blockquote>
+        <div class="testimonial-author-wrap">
+          <img id="testimonial-avatar" src="" alt="" class="testimonial-avatar" />
+          <div id="testimonial-author" class="testimonial-author"></div>
+          <div id="testimonial-role" class="testimonial-role"></div>
+        </div>
+        <div id="testimonial-dots" class="testimonial-dots" role="tablist" aria-label="Testimonial slides"></div>
+      </div>
+
+      <button id="testimonial-next" type="button" class="testimonial-arrow testimonial-arrow-right" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.trunk.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
