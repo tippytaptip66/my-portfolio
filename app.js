@@ -2,9 +2,7 @@
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
 
-  // ---------------------------------------------------------------------------
-  // Animated Vanta.js TRUNK Background (with Canvas 2D fallback if offline)
-  // ---------------------------------------------------------------------------
+
   const vantaEl = document.getElementById("vanta-bg");
   if (vantaEl && window.VANTA && typeof window.VANTA.TRUNK === "function") {
     window.VANTA.TRUNK({
@@ -61,9 +59,7 @@
     drawFallbackTrunk();
   }
 
-  // ---------------------------------------------------------------------------
-  // Lightweight Confetti Engine (matches canvas-confetti bursts)
-  // ---------------------------------------------------------------------------
+
   const confettiCanvas = document.getElementById("confetti-canvas");
   const ctx = confettiCanvas.getContext("2d");
   let particles = [];
@@ -133,9 +129,7 @@
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Toast Notifications (react-hot-toast style)
-  // ---------------------------------------------------------------------------
+
   const toastContainer = document.getElementById("toast-container");
 
   function showToast(message, icon = "⚠️") {
@@ -150,9 +144,7 @@
     }, 3000);
   }
 
-  // ---------------------------------------------------------------------------
-  // Hydrate Bento Grid from data.js
-  // ---------------------------------------------------------------------------
+
   document.getElementById("profile-full-name").textContent = data.profile.fullName;
   document.getElementById("profile-overlay-name").textContent = data.profile.fullName;
   document.getElementById("profile-handle").textContent = data.profile.handle;
@@ -169,7 +161,7 @@
   document.getElementById("experience-years").textContent = data.profile.experienceYears;
   document.getElementById("skills-count").textContent = data.skills.length;
 
-  // Profile links
+
   const profileLinksEl = document.getElementById("profile-links");
   data.profile.links.forEach((link) => {
     const a = document.createElement("a");
@@ -180,7 +172,7 @@
     profileLinksEl.appendChild(a);
   });
 
-  // Contact grid
+
   const contactGridEl = document.getElementById("contact-grid");
   data.contacts.forEach((item) => {
     const a = document.createElement("a");
@@ -194,9 +186,7 @@
     contactGridEl.appendChild(a);
   });
 
-  // ---------------------------------------------------------------------------
-  // Welcome Modal + Staggered Card Reveal
-  // ---------------------------------------------------------------------------
+
   const welcomeModal = document.getElementById("welcome-modal");
   const bentoCards = document.querySelectorAll(".bento-card");
 
@@ -222,14 +212,10 @@
     if (e.target === welcomeModal) dismissWelcomeModal();
   });
 
-  // Fire initial welcome confetti
   window.addEventListener("load", () => {
     fireConfetti(0.5, 0.55);
   });
 
-  // ---------------------------------------------------------------------------
-  // Headline Cycle + Confetti
-  // ---------------------------------------------------------------------------
   let headlineIdx = 0;
   const headlineTextEl = document.getElementById("headline-text");
   headlineTextEl.textContent = data.headlines[0];
@@ -240,11 +226,7 @@
     fireConfetti(0.58, 0.3);
   });
 
-  // ---------------------------------------------------------------------------
-  // Followers Counter + 5-Minute Auto-Follow
-  // Uses /api/follow on Vercel (global per-IP) with localStorage fallback
-  // ---------------------------------------------------------------------------
-  const FOLLOW_KEY = "portfolio_has_followed_v2";
+
   const FOLLOW_IP_KEY = "portfolio_followed_ips_v2";
   const FOLLOW_COUNT_KEY = "portfolio_follower_count_v2";
   const AUTO_FOLLOW_MS = 5 * 60 * 1000; // 5 minutes
@@ -317,7 +299,7 @@
           return;
         }
       } catch {
-        // Fall back to localStorage if API is unreachable
+     
       }
     }
 
@@ -344,7 +326,7 @@
     showToast("Thanks for following!", "❤️");
   }
 
-  // Initialize from Vercel /api/follow if available, otherwise fall back to ipify + localStorage
+
   (async () => {
     try {
       const res = await fetch("/api/follow", { cache: "no-store" });
@@ -360,7 +342,7 @@
         }
       }
     } catch {
-      // Not on Vercel or API not configured yet
+
     }
 
     try {
@@ -379,9 +361,6 @@
     triggerFollow(false);
   });
 
-  // ---------------------------------------------------------------------------
-  // Overlay Management
-  // ---------------------------------------------------------------------------
   const overlays = {
     projects: document.getElementById("overlay-projects"),
     profile: document.getElementById("overlay-profile"),
@@ -418,9 +397,6 @@
   document.getElementById("card-skills").addEventListener("click", () => openOverlay("skills"));
   document.getElementById("card-testimonial").addEventListener("click", () => openOverlay("testimonial"));
 
-  // ---------------------------------------------------------------------------
-  // Project Gallery + Lightbox
-  // ---------------------------------------------------------------------------
   let projectIdx = 0;
   const projectCounterEl = document.getElementById("project-counter");
   const projectHeroImgEl = document.getElementById("project-hero-img");
@@ -536,9 +512,7 @@
     if (e.target === lightboxEl) closeLightbox();
   });
 
-  // ---------------------------------------------------------------------------
-  // Profile Stories Carousel
-  // ---------------------------------------------------------------------------
+
   let storyIdx = 0;
   const storyTitleEl = document.getElementById("story-title");
   const storyCounterEl = document.getElementById("story-counter");
@@ -562,9 +536,7 @@
     renderStory();
   });
 
-  // ---------------------------------------------------------------------------
-  // Experience Timeline
-  // ---------------------------------------------------------------------------
+
   const timelineEl = document.getElementById("experience-timeline");
   data.experience.forEach((entry) => {
     const item = document.createElement("div");
@@ -583,9 +555,7 @@
     timelineEl.appendChild(item);
   });
 
-  // ---------------------------------------------------------------------------
-  // Skills Grid
-  // ---------------------------------------------------------------------------
+
   const skillsGridEl = document.getElementById("skills-grid");
   data.skills.forEach((skill) => {
     const item = document.createElement("div");
@@ -600,9 +570,7 @@
     skillsGridEl.appendChild(item);
   });
 
-  // ---------------------------------------------------------------------------
-  // Testimonial Carousel (or "Coming Soon" state when empty)
-  // ---------------------------------------------------------------------------
+
   let testimonialIdx = 0;
   const tQuoteEl = document.getElementById("testimonial-quote");
   const tAvatarEl = document.getElementById("testimonial-avatar");
@@ -679,10 +647,7 @@
     renderTestimonial();
   });
 
-  // ---------------------------------------------------------------------------
-  // Global Keyboard Navigation (Escape, Left/Right Arrows)
-  // ---------------------------------------------------------------------------
-  window.addEventListener("keydown", (e) => {
+
     if (e.key === "Escape") {
       if (!lightboxEl.hidden) {
         closeLightbox();
