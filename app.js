@@ -241,31 +241,78 @@
   });
 
   // ---------------------------------------------------------------------------
-  // Followers Counter (persists in localStorage; toast on repeat click)
+  // Followers Counter + 5-Minute Auto-Follow (persists in localStorage)
   // ---------------------------------------------------------------------------
   const FOLLOW_KEY = "portfolio_has_followed_v2";
+  const FOLLOW_IP_KEY = "portfolio_followed_ips_v2";
   const FOLLOW_COUNT_KEY = "portfolio_follower_count_v2";
+  const AUTO_FOLLOW_MS = 5 * 60 * 1000; // 5 minutes
   const followersCountEl = document.getElementById("followers-count");
   const followersLabelEl = document.getElementById("followers-label");
 
   let followerCount = Number(localStorage.getItem(FOLLOW_COUNT_KEY)) || data.profile.initialFollowers;
+  let visitorIp = null;
+  let autoFollowTimer = null;
+
   function updateFollowerUI() {
     followersCountEl.textContent = followerCount;
     followersLabelEl.textContent = `${followerCount} Users Followed`;
   }
   updateFollowerUI();
 
-  document.getElementById("card-followers").addEventListener("click", () => {
-    if (localStorage.getItem(FOLLOW_KEY) === "true") {
-      showToast("This IP has already followed.", "⚠️");
+  function getFollowedIps() {
+    try {
+      return JSON.parse(localStorage.getItem(FOLLOW_IP_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function hasAlreadyFollowed() {
+    if (localStorage.getItem(FOLLOW_KEY) === "true") return true;
+    if (visitorIp && getFollowedIps().includes(visitorIp)) return true;
+    return false;
+  }
+
+  function triggerFollow(isAuto = false) {
+    if (hasAlreadyFollowed()) {
+      if (!isAuto) showToast("This IP has already followed.", "⚠️");
       return;
     }
     followerCount += 1;
     localStorage.setItem(FOLLOW_KEY, "true");
     localStorage.setItem(FOLLOW_COUNT_KEY, String(followerCount));
+    if (visitorIp) {
+      const ips = getFollowedIps();
+      if (!ips.includes(visitorIp)) {
+        ips.push(visitorIp);
+        localStorage.setItem(FOLLOW_IP_KEY, JSON.stringify(ips));
+      }
+    }
+    if (autoFollowTimer) {
+      clearTimeout(autoFollowTimer);
+      autoFollowTimer = null;
+    }
     updateFollowerUI();
     fireConfetti(0.25, 0.65);
     showToast("Thanks for following!", "❤️");
+  }
+
+  // Resolve visitor IP (best-effort) and schedule 5-minute auto-follow
+  fetch("https://api.ipify.org?format=json")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((json) => {
+      if (json && json.ip) visitorIp = json.ip;
+    })
+    .catch(() => {})
+    .finally(() => {
+      if (!hasAlreadyFollowed()) {
+        autoFollowTimer = setTimeout(() => triggerFollow(true), AUTO_FOLLOW_MS);
+      }
+    });
+
+  document.getElementById("card-followers").addEventListener("click", () => {
+    triggerFollow(false);
   });
 
   // ---------------------------------------------------------------------------
