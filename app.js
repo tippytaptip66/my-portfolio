@@ -241,7 +241,8 @@
   });
 
   // ---------------------------------------------------------------------------
-  // Followers Counter + 5-Minute Auto-Follow (persists in localStorage)
+  // Followers Counter + 5-Minute Auto-Follow
+  // Uses /api/follow on Vercel (global per-IP) with localStorage fallback
   // ---------------------------------------------------------------------------
   const FOLLOW_KEY = "portfolio_has_followed_v2";
   const FOLLOW_IP_KEY = "portfolio_followed_ips_v2";
@@ -253,6 +254,8 @@
   let followerCount = Number(localStorage.getItem(FOLLOW_COUNT_KEY)) || data.profile.initialFollowers;
   let visitorIp = null;
   let autoFollowTimer = null;
+  let apiAvailable = false;
+  let serverFollowed = false;
 
   function updateFollowerUI() {
     followersCountEl.textContent = followerCount;
@@ -269,12 +272,48 @@
   }
 
   function hasAlreadyFollowed() {
-    if (localStorage.getItem(FOLLOW_KEY) === "true") return true;
-    if (visitorIp && getFollowedIps().includes(visitorIp)) return true;
+    if (serverFollowed) return true;
+    if (!apiAvailable && localStorage.getItem(FOLLOW_KEY) === "true") return true;
+    if (!apiAvailable && visitorIp && getFollowedIps().includes(visitorIp)) return true;
     return false;
   }
 
-  function triggerFollow(isAuto = false) {
+  function scheduleAutoFollow() {
+    if (autoFollowTimer) clearTimeout(autoFollowTimer);
+    if (!hasAlreadyFollowed()) {
+      autoFollowTimer = setTimeout(() => triggerFollow(true), AUTO_FOLLOW_MS);
+    }
+  }
+
+  async function triggerFollow(isAuto = false) {
+    if (apiAvailable) {
+      try {
+        const res = await fetch("/api/follow", { method: "POST" });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && typeof json.count === "number") {
+          followerCount = json.count;
+          serverFollowed = true;
+          localStorage.setItem(FOLLOW_KEY, "true");
+          localStorage.setItem(FOLLOW_COUNT_KEY, String(followerCount));
+          if (autoFollowTimer) {
+            clearTimeout(autoFollowTimer);
+            autoFollowTimer = null;
+          }
+          updateFollowerUI();
+          fireConfetti(0.25, 0.65);
+          showToast("Thanks for following!", "❤️");
+          return;
+        }
+        if (res.status === 400) {
+          serverFollowed = true;
+          if (!isAuto) showToast(json.error || "This IP has already followed.", "⚠️");
+          return;
+        }
+      } catch {
+        // Fall back to localStorage if API is unreachable
+      }
+    }
+
     if (hasAlreadyFollowed()) {
       if (!isAuto) showToast("This IP has already followed.", "⚠️");
       return;
@@ -298,18 +337,36 @@
     showToast("Thanks for following!", "❤️");
   }
 
-  // Resolve visitor IP (best-effort) and schedule 5-minute auto-follow
-  fetch("https://api.ipify.org?format=json")
-    .then((res) => (res.ok ? res.json() : null))
-    .then((json) => {
-      if (json && json.ip) visitorIp = json.ip;
-    })
-    .catch(() => {})
-    .finally(() => {
-      if (!hasAlreadyFollowed()) {
-        autoFollowTimer = setTimeout(() => triggerFollow(true), AUTO_FOLLOW_MS);
+  // Initialize from Vercel /api/follow if available, otherwise fall back to ipify + localStorage
+  (async () => {
+    try {
+      const res = await fetch("/api/follow", { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (typeof json.count === "number") {
+          apiAvailable = true;
+          followerCount = json.count;
+          serverFollowed = Boolean(json.followed);
+          updateFollowerUI();
+          scheduleAutoFollow();
+          return;
+        }
       }
-    });
+    } catch {
+      // Not on Vercel or API not configured yet
+    }
+
+    try {
+      const ipRes = await fetch("https://api.ipify.org?format=json");
+      if (ipRes.ok) {
+        const ipJson = await ipRes.json();
+        if (ipJson && ipJson.ip) visitorIp = ipJson.ip;
+      }
+    } catch {
+      // Ignore ipify failure
+    }
+    scheduleAutoFollow();
+  })();
 
   document.getElementById("card-followers").addEventListener("click", () => {
     triggerFollow(false);
