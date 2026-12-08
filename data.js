@@ -1,8 +1,4 @@
-/**
- * PORTFOLIO DATA CONFIGURATION
- * ----------------------------
- * Populated from Elmer V. Bacoro's resume.
- */
+
 window.PORTFOLIO_DATA = {
   profile: {
     fullName: "Elmer Bacoro",
