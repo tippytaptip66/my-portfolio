@@ -45,10 +45,6 @@ window.PORTFOLIO_DATA = {
     {
       title: "Automation & Architecture",
       body: "Experienced in integrating Object Detection and Machine Learning, automating intelligent workflows, and designing interactive interfaces with a strong foundation in state management, relational databases, mobile architecture, and backend technologies."
-    },
-    {
-      title: "Education & Awards",
-      body: "Pursuing a Bachelor of Science in Computer Science at City College of Calamba (Aug 2024 – Present). 3rd Place at DCI Hackathon 2025 (The Howl and the Brave) and Finalist at DCI Hackathon 2026 (Digital Wizards)."
     }
   ],
 
