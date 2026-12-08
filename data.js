@@ -21,7 +21,7 @@ window.PORTFOLIO_DATA = {
     experienceYears: "1y 2m",
     links: [
       { label: "bacoroelmer@gmail.com", href: "mailto:bacoroelmer@gmail.com" },
-      { label: "09455703860", href: "tel:09455703860" },
+      { label: "linkedin.com/in/elmer-bacoro-273029352", href: "https://www.linkedin.com/in/elmer-bacoro-273029352/" },
       { label: "github.com/tippytaptip66", href: "https://github.com/tippytaptip66" }
     ]
   },
@@ -255,10 +255,10 @@ window.PORTFOLIO_DATA = {
       bg: "#ffffff"
     },
     {
-      label: "Phone",
-      href: "tel:09455703860",
-      icon: "assets/images/phone.svg",
-      bg: "#006fee"
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/elmer-bacoro-273029352/",
+      icon: "assets/images/linkedin.svg",
+      bg: "#0A66C2"
     },
     {
       label: "WhatsApp",
