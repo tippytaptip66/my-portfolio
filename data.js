@@ -67,7 +67,7 @@ window.PORTFOLIO_DATA = {
       role: "B.S. in Computer Science (Undergraduate)",
       period: "Aug 2024 — Present",
       company: "City College of Calamba · Calamba, Philippines",
-      description: "Placer — DCI Hackathon 2025 (The Howl and the Brave).  DCI Hackathon 2026 (Digital Wizards)",
+      description: "Top Performing Student 2024. Placer — DCI Hackathon 2025 (The Howl and the Brave). DCI Hackathon 2026 (Digital Wizards).",
       stack: ["Kotlin", "Dart", "Python", "Java", "C#", "SQL"]
     }
   ],
