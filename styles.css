@@ -374,6 +374,30 @@ img {
   gap: 4px;
 }
 
+.follow-hint {
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f472b6;
+  background: rgba(243, 18, 96, 0.12);
+  border: 1px solid rgba(243, 18, 96, 0.28);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.card-followers:hover .follow-hint:not(.is-followed) {
+  background: rgba(243, 18, 96, 0.22);
+  border-color: rgba(243, 18, 96, 0.45);
+}
+
+.follow-hint.is-followed {
+  color: #17c964;
+  background: rgba(23, 201, 100, 0.12);
+  border-color: rgba(23, 201, 100, 0.3);
+}
+
 /* Left Column Cards */
 .card-projects,
 .card-followers,

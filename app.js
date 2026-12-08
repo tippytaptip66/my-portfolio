@@ -250,6 +250,7 @@
   const AUTO_FOLLOW_MS = 5 * 60 * 1000; // 5 minutes
   const followersCountEl = document.getElementById("followers-count");
   const followersLabelEl = document.getElementById("followers-label");
+  const followHintEl = document.getElementById("follow-hint");
 
   let followerCount = Number(localStorage.getItem(FOLLOW_COUNT_KEY)) || data.profile.initialFollowers;
   let visitorIp = null;
@@ -260,6 +261,11 @@
   function updateFollowerUI() {
     followersCountEl.textContent = followerCount;
     followersLabelEl.textContent = `${followerCount} Users Followed`;
+    if (followHintEl) {
+      const followed = hasAlreadyFollowed();
+      followHintEl.textContent = followed ? "Followed ✓" : "Click to follow";
+      followHintEl.classList.toggle("is-followed", followed);
+    }
   }
   updateFollowerUI();
 
@@ -306,6 +312,7 @@
         }
         if (res.status === 400) {
           serverFollowed = true;
+          updateFollowerUI();
           if (!isAuto) showToast(json.error || "This IP has already followed.", "⚠️");
           return;
         }
