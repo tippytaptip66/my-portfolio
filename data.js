@@ -6,7 +6,7 @@
 window.PORTFOLIO_DATA = {
   profile: {
     fullName: "Elmer Bacoro",
-    handle: "bacoroelmer",
+    handle: "Elmer Vidal Bacoro",
     location: "Calamba, Laguna, Philippines",
     companies: "DOLE - IIPESO | City College of Calamba",
     portraitImage: "assets/images/portrait.png",
