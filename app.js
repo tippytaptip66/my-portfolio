@@ -210,6 +210,8 @@
   function mount3DIcon(imgId) {
     const img = document.getElementById(imgId);
     if (!img || !img.parentElement) return;
+    const floatWrap = document.createElement("div");
+    floatWrap.className = "icon-3d-float";
     const model = document.createElement("div");
     model.className = "icon-3d-model";
     const totalLayers = 15;
@@ -231,7 +233,8 @@
       }
       model.appendChild(layer);
     }
-    img.replaceWith(model);
+    floatWrap.appendChild(model);
+    img.replaceWith(floatWrap);
   }
   mount3DIcon("img-hearts");
   mount3DIcon("img-testimonial");
