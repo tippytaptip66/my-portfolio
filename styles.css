@@ -568,8 +568,8 @@ img {
   width: 96px;
   height: 96px;
   transform-style: preserve-3d;
-  transform: rotateX(10deg) rotateY(-12deg);
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateX(8deg) rotateY(0deg);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -582,7 +582,7 @@ img {
 
 .card-followers:hover .icon-3d-model,
 .card-testimonial:hover .icon-3d-model {
-  transform: translateY(-8px) scale(1.12) rotateX(16deg) rotateY(348deg);
+  transform: translateY(-6px) scale(1.1) rotateX(10deg) rotateY(180deg);
 }
 
 .icon-3d-layer {
