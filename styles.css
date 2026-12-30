@@ -173,6 +173,19 @@ img {
   background: radial-gradient(rgba(0, 111, 238, 0.6), rgba(0, 111, 238, 0));
 }
 
+.site-credits {
+  position: fixed;
+  left: 16px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 5;
+  font-family: var(--font-mont);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(236, 237, 238, 0.45);
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Bento Grid */
 .bento-grid {
   position: relative;
