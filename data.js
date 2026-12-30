@@ -253,10 +253,10 @@ window.PORTFOLIO_DATA = {
       bg: "#0A66C2"
     },
     {
-      label: "WhatsApp",
-      href: "https://wa.me/639455703860",
-      icon: "assets/images/whatsapp.svg",
-      bg: "#25d366"
+      label: "Facebook",
+      href: "https://www.facebook.com/mer.bacoro",
+      icon: "assets/images/facebook.png",
+      bg: "#ffffff"
     },
     {
       label: "Email",
