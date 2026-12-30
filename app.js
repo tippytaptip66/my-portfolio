@@ -205,6 +205,36 @@
   document.getElementById("profile-avatar").src = data.profile.avatarImage;
   document.getElementById("img-hearts").src = data.profile.heartsImage;
   document.getElementById("img-testimonial").src = data.profile.testimonialImage;
+
+  // Build 3D extruded slice stacks for Heart and Thumbs-Up icons
+  function mount3DIcon(imgId) {
+    const img = document.getElementById(imgId);
+    if (!img || !img.parentElement) return;
+    const model = document.createElement("div");
+    model.className = "icon-3d-model";
+    const totalLayers = 15;
+    const depth = 18; // px total extrusion thickness
+    for (let i = 0; i < totalLayers; i++) {
+      const z = -depth / 2 + (i / (totalLayers - 1)) * depth;
+      const layer = document.createElement("img");
+      layer.src = img.src;
+      layer.alt = i === totalLayers - 1 ? img.alt : "";
+      if (i !== totalLayers - 1) layer.setAttribute("aria-hidden", "true");
+      layer.className = "icon-3d-layer";
+      layer.style.transform = `translateZ(${z.toFixed(2)}px)`;
+      // Shade back/middle slices for realistic 3D side-wall depth
+      const shade = 0.52 + (i / (totalLayers - 1)) * 0.48;
+      if (i < totalLayers - 1) {
+        layer.style.filter = `brightness(${shade.toFixed(2)})`;
+      } else {
+        layer.style.filter = "drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45))";
+      }
+      model.appendChild(layer);
+    }
+    img.replaceWith(model);
+  }
+  mount3DIcon("img-hearts");
+  mount3DIcon("img-testimonial");
   document.getElementById("projects-stat-number").textContent = data.profile.projectsStat;
   document.getElementById("projects-stat-label").textContent = data.profile.projectsSubtitle;
   document.getElementById("testimonial-stat-number").textContent = data.profile.testimonialStat || "Coming Soon";
