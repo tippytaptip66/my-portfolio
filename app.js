@@ -3,6 +3,49 @@
   if (!data) return;
 
   // ---------------------------------------------------------------------------
+  // Custom Neon Dot Cursor (desktop fine pointers)
+  // ---------------------------------------------------------------------------
+  const neonCursor = document.getElementById("neon-cursor");
+  if (neonCursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.documentElement.classList.add("has-custom-cursor");
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let cursorRaf = null;
+
+    const updateCursor = () => {
+      currentX += (targetX - currentX) * 0.35;
+      currentY += (targetY - currentY) * 0.35;
+      neonCursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+        cursorRaf = requestAnimationFrame(updateCursor);
+      } else {
+        cursorRaf = null;
+      }
+    };
+
+    window.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!neonCursor.classList.contains("is-visible")) {
+        currentX = targetX;
+        currentY = targetY;
+        neonCursor.classList.add("is-visible");
+      }
+      const interactive = e.target && e.target.closest("a, button, [role='button'], .project-hero-btn");
+      neonCursor.classList.toggle("is-hover", Boolean(interactive));
+      if (!cursorRaf) {
+        cursorRaf = requestAnimationFrame(updateCursor);
+      }
+    });
+
+    window.addEventListener("mousedown", () => neonCursor.classList.add("is-down"));
+    window.addEventListener("mouseup", () => neonCursor.classList.remove("is-down"));
+    document.addEventListener("mouseleave", () => neonCursor.classList.remove("is-visible"));
+  }
+
+  // ---------------------------------------------------------------------------
   // Animated Vanta.js TRUNK Background (with Canvas 2D fallback if offline)
   // ---------------------------------------------------------------------------
   const vantaEl = document.getElementById("vanta-bg");

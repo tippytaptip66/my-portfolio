@@ -51,6 +51,58 @@ img {
   max-width: 100%;
 }
 
+/* Custom Neon Dot Cursor (desktop fine pointers only) */
+.neon-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  .neon-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    background: radial-gradient(circle, #ffffff 0%, #60a5fa 45%, #9353d3 100%);
+    box-shadow:
+      0 0 8px #006fee,
+      0 0 18px rgba(147, 83, 211, 0.9),
+      0 0 32px rgba(0, 111, 238, 0.65);
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
+    transition: opacity 180ms ease, width 150ms ease, height 150ms ease, box-shadow 150ms ease;
+    will-change: transform;
+  }
+
+  .neon-cursor.is-visible {
+    opacity: 1;
+  }
+
+  .neon-cursor.is-hover {
+    width: 22px;
+    height: 22px;
+    box-shadow:
+      0 0 12px #006fee,
+      0 0 26px rgba(147, 83, 211, 1),
+      0 0 44px rgba(0, 111, 238, 0.8);
+  }
+
+  .neon-cursor.is-down {
+    width: 10px;
+    height: 10px;
+  }
+}
+
 /* Confetti Canvas */
 #confetti-canvas {
   position: fixed;
